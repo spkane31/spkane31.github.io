@@ -1,6 +1,6 @@
 # Chess Journal
 
-[Journal](https://seankane.xyz/) · [Blog](https://seankane.xyz/blog/)
+[Journal](https://seankane.xyz/chess/) · [Blog](https://seankane.xyz/)
 
 ## Write a review
 

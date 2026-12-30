@@ -274,7 +274,15 @@ async function openJournal() {
     }
 
     const game = new URLSearchParams(location.search).get("game");
-    review = createReview(records.find(({ id }) => id === game) ?? records[0]);
+    const selected = Math.max(0, records.findIndex(({ id }) => id === game));
+    for (const [id, index] of [["previous-game", selected - 1], ["next-game", selected + 1]]) {
+      const link = byId(id);
+      const target = records[index];
+      link.hidden = !target;
+      if (target) link.href = `?game=${encodeURIComponent(target.id)}#review`;
+    }
+    document.querySelector(".game-navigation").hidden = records.length < 2;
+    review = createReview(records[selected]);
     const { record } = review;
     byId("review-title").textContent = record.title;
     byId("review-kind").textContent = record.example ? "Example game" : "";

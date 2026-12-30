@@ -110,7 +110,7 @@ pwa:
     deny_paths:
 
 paginate: 10
-paginate_path: /blog/page:num/
+paginate_path: /page:num/
 
 # The base URL of your site
 baseurl: ""

@@ -1,7 +1,7 @@
 ---
 # the default layout is 'page'
 icon: fas fa-info-circle
-order: 4
+order: 5
 ---
 
 Welcome to my blog! This site serves as a personal knowledge database where I document my self-study journey through machine learning and applied mathematics.

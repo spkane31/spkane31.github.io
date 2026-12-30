@@ -203,6 +203,8 @@ nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 }
 
 .section-top p { margin-top: 0.38rem; color: var(--muted); font-size: 1.06rem; line-height: 1.55; }
+.game-navigation:not([hidden]) { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.game-navigation a:last-child { margin-left: auto; }
 .quiet-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.28em; }
 .message { margin-block: 0.7rem; padding: 0.85rem 1rem; border: 1px solid var(--rule); color: var(--muted); }
 
