@@ -1,0 +1,449 @@
+---
+id: chess-com-1080040682
+title: spkane31 vs. grizun_kurvabober
+summary: spkane31 vs. grizun_kurvabober · 0-1
+date: '2026-12-30'
+perspective: w
+white: spkane31
+black: grizun_kurvabober
+whiteRating: 943
+blackRating: 1001
+result: 0-1
+timeControl: Daily
+source: https://www.chess.com/game/daily/1080040682
+focusPly: 0
+moves:
+- san: e4
+  evaluation:
+    cp: 27
+    depth: 14
+    bestMove: c7c5
+- san: d6
+  evaluation:
+    cp: 52
+    depth: 14
+    bestMove: d2d4
+- san: d4
+  evaluation:
+    cp: 55
+    depth: 14
+    bestMove: g8f6
+- san: g6
+  evaluation:
+    cp: 57
+    depth: 14
+    bestMove: b1c3
+- san: Nc3
+  evaluation:
+    cp: 58
+    depth: 14
+    bestMove: g8f6
+- san: Nf6
+  evaluation:
+    cp: 64
+    depth: 14
+    bestMove: f2f4
+- san: Bf4
+  evaluation:
+    cp: 74
+    depth: 14
+    bestMove: c7c6
+- san: Bg7
+  evaluation:
+    cp: 84
+    depth: 14
+    bestMove: d1d2
+- san: Nf3
+  evaluation:
+    cp: 43
+    depth: 14
+    bestMove: e8g8
+- san: O-O
+  evaluation:
+    cp: 43
+    depth: 14
+    bestMove: f1e2
+- san: Bc4
+  evaluation:
+    cp: -8
+    depth: 14
+    bestMove: f6e4
+- san: Nc6
+  evaluation:
+    cp: 8
+    depth: 14
+    bestMove: d4d5
+- san: O-O
+  evaluation:
+    cp: -8
+    depth: 14
+    bestMove: c8g4
+- san: Bg4
+  evaluation:
+    cp: 1
+    depth: 14
+    bestMove: c4e2
+- san: h3
+  evaluation:
+    cp: -116
+    depth: 14
+    bestMove: g4f3
+- san: Bxf3
+  evaluation:
+    cp: -129
+    depth: 14
+    bestMove: d1f3
+- san: Qxf3
+  evaluation:
+    cp: -116
+    depth: 14
+    bestMove: c6d4
+- san: e5
+  evaluation:
+    cp: 11
+    depth: 14
+    bestMove: d4e5
+- san: dxe5
+  evaluation:
+    cp: 11
+    depth: 14
+    bestMove: c6e5
+- san: dxe5
+  evaluation:
+    cp: 8
+    depth: 14
+    bestMove: f4g5
+- san: Bg5
+  evaluation:
+    cp: 8
+    depth: 14
+    bestMove: c6d4
+- san: Nd4
+  evaluation:
+    cp: 14
+    depth: 14
+    bestMove: f3d3
+- san: Qd1
+  evaluation:
+    cp: -3
+    depth: 14
+    bestMove: c7c6
+- san: b5
+  evaluation:
+    cp: 253
+    depth: 14
+    bestMove: c3b5
+- san: Bxb5
+  evaluation:
+    cp: 78
+    depth: 14
+    bestMove: d4b5
+- san: Nxb5
+  evaluation:
+    cp: 86
+    depth: 14
+    bestMove: c3b5
+- san: Nxb5
+  evaluation:
+    cp: 79
+    depth: 14
+    bestMove: d8b8
+- san: Qxd1
+  evaluation:
+    cp: 145
+    depth: 14
+    bestMove: f1d1
+- san: Raxd1
+  evaluation:
+    cp: 92
+    depth: 14
+    bestMove: a8b8
+- san: Nxe4
+  evaluation:
+    cp: 187
+    depth: 14
+    bestMove: g5e7
+- san: Be3
+  evaluation:
+    cp: 47
+    depth: 14
+    bestMove: a8b8
+- san: a6
+  evaluation:
+    cp: 116
+    depth: 14
+    bestMove: b5c7
+- san: Nxc7
+  evaluation:
+    cp: 123
+    depth: 14
+    bestMove: a8b8
+- san: Rac8
+  evaluation:
+    cp: 152
+    depth: 14
+    bestMove: e3b6
+- san: Nd5
+  evaluation:
+    cp: 25
+    depth: 14
+    bestMove: c8c2
+- san: Rxc2
+  evaluation:
+    cp: 19
+    depth: 14
+    bestMove: f2f3
+- san: Ne7+
+  evaluation:
+    cp: 16
+    depth: 14
+    bestMove: g8h8
+- san: Kh8
+  evaluation:
+    cp: 15
+    depth: 14
+    bestMove: f2f3
+- san: f3
+  evaluation:
+    cp: 13
+    depth: 14
+    bestMove: e4g3
+- san: Ng3
+  evaluation:
+    cp: 16
+    depth: 14
+    bestMove: f1f2
+- san: Rf2
+  evaluation:
+    cp: 15
+    depth: 14
+    bestMove: g3e2
+- san: Ne2+
+  evaluation:
+    cp: 15
+    depth: 14
+    bestMove: g1f1
+- san: Kh2
+  evaluation:
+    cp: 5
+    depth: 14
+    bestMove: f8b8
+- san: e4
+  evaluation:
+    cp: 66
+    depth: 14
+    bestMove: d1e1
+- san: fxe4
+  evaluation:
+    cp: -9
+    depth: 14
+    bestMove: c2b2
+- san: Be5+
+  evaluation:
+    cp: -1
+    depth: 14
+    bestMove: h2h1
+- san: g3
+  evaluation:
+    cp: -352
+    depth: 14
+    bestMove: e5g3
+- san: Bxg3+
+  evaluation:
+    cp: -401
+    depth: 14
+    bestMove: h2g2
+- san: Kg2
+  evaluation:
+    cp: -401
+    depth: 14
+    bestMove: g3f2
+- san: Bxf2
+  evaluation:
+    cp: -419
+    depth: 14
+    bestMove: e3f2
+- san: Bxf2
+  evaluation:
+    cp: -371
+    depth: 14
+    bestMove: e2f4
+- san: Nf4+
+  evaluation:
+    cp: -361
+    depth: 14
+    bestMove: g2g3
+- san: Kf3
+  evaluation:
+    cp: -427
+    depth: 14
+    bestMove: f4e6
+- san: Nxh3
+  evaluation:
+    cp: -348
+    depth: 14
+    bestMove: f2e3
+- san: Bd4+
+  evaluation:
+    cp: -313
+    depth: 14
+    bestMove: f7f6
+- san: f6
+  evaluation:
+    cp: -311
+    depth: 14
+    bestMove: d1f1
+- san: Nxg6+
+  evaluation:
+    cp: -499
+    depth: 14
+    bestMove: h7g6
+- san: hxg6
+  evaluation:
+    cp: -498
+    depth: 14
+    bestMove: d1h1
+- san: Rh1
+  evaluation:
+    cp: -498
+    depth: 14
+    bestMove: h8g7
+- san: Kg7
+  evaluation:
+    cp: -517
+    depth: 14
+    bestMove: h1h3
+- san: Rxh3
+  evaluation:
+    cp: -531
+    depth: 14
+    bestMove: c2c4
+- san: Kf7
+  evaluation:
+    cp: -294
+    depth: 14
+    bestMove: h3h7
+- san: Ke3
+  evaluation:
+    cp: -417
+    depth: 14
+    bestMove: g6g5
+- san: f5
+  evaluation:
+    cp: -93
+    depth: 14
+    bestMove: e4f5
+- san: exf5
+  evaluation:
+    cp: -106
+    depth: 14
+    bestMove: g6f5
+- san: gxf5
+  evaluation:
+    cp: -81
+    depth: 14
+    bestMove: h3h6
+- san: Rh7+
+  evaluation:
+    cp: -147
+    depth: 14
+    bestMove: f7g6
+- san: Kg6
+  evaluation:
+    cp: -206
+    depth: 14
+    bestMove: h7a7
+- san: Rg7+
+  evaluation:
+    cp: -220
+    depth: 14
+    bestMove: g6h6
+- san: Kh5
+  evaluation:
+    cp: -117
+    depth: 14
+    bestMove: e3f4
+- san: Kd3
+  evaluation:
+    cp: -361
+    depth: 14
+    bestMove: c2c1
+- san: Rfc8
+  evaluation:
+    cp: -278
+    depth: 14
+    bestMove: d3e3
+- san: a4
+  evaluation:
+    cp: -358
+    depth: 14
+    bestMove: c2c4
+- san: Rc1
+  evaluation:
+    cp: -333
+    depth: 14
+    bestMove: d4e3
+- san: Be3
+  evaluation:
+    cp: -333
+    depth: 14
+    bestMove: c1e1
+- san: Rd1+
+  evaluation:
+    cp: -199
+    depth: 14
+    bestMove: d3e2
+- san: Ke2
+  evaluation:
+    cp: -199
+    depth: 14
+    bestMove: d1a1
+- san: Rb1
+  evaluation:
+    cp: -39
+    depth: 14
+    bestMove: g7g5
+- san: Bd4
+  evaluation:
+    cp: -428
+    depth: 14
+    bestMove: c8c4
+- san: Rb8
+  evaluation:
+    cp: -335
+    depth: 14
+    bestMove: a4a5
+- san: Ke3
+  evaluation:
+    cp: -433
+    depth: 14
+    bestMove: b8e8
+- san: Ra1
+  evaluation:
+    cp: -394
+    depth: 14
+    bestMove: e3f3
+- san: Be5
+  evaluation:
+    cp: -694
+    depth: 14
+    bestMove: b8e8
+- san: Rb3+
+  evaluation:
+    cp: -369
+    depth: 14
+    bestMove: e5c3
+- san: Kf4
+  evaluation:
+    mate: -1
+    depth: 14
+    bestMove: a1f1
+- san: Rf1#
+  evaluation:
+    mate: 0
+    winner: b
+engine: Stockfish 19
+evaluation:
+  cp: 27
+  depth: 14
+  bestMove: e2e4

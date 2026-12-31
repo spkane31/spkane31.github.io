@@ -49,13 +49,13 @@ export function createReview(record) {
   }
 
   const chess = new Chess(record.fen);
-  const root = { fen: chess.fen(), key: "", ply: 0, evaluation: record.evaluation, options: [] };
+  const root = { fen: chess.fen(), key: "", ply: 0, evaluation: record.evaluation, note: record.note, options: [], entry: record };
   const byKey = new Map([["", root]]);
   validateEvaluation(root.evaluation, chess, record.id);
 
   function addLine(entries, start, title, label) {
     requireValue(Array.isArray(entries) && entries.length > 0, `${label}: add at least one move`);
-    const line = { title, start, positions: [] };
+    const line = { title, start, entries, positions: [] };
     let parent = start;
     for (const [index, entry] of entries.entries()) {
       const address = `${label} move ${index + 1}`;
@@ -80,6 +80,7 @@ export function createReview(record) {
       requireValue(!byKey.has(key), `${address}: ${move.san} is already a choice here`);
       const position = {
         ...entry,
+        entry,
         move,
         parent,
         line,

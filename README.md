@@ -2,7 +2,34 @@
 
 [Journal](https://seankane.xyz/chess/) · [Blog](https://seankane.xyz/)
 
-## Write a review
+## Review Chess.com games locally
+
+Run `node tools/chess-studio.mjs` from the repository root and open
+[the review desk](http://127.0.0.1:4317). Use Node.js 20+ and Ruby with
+YAML support. Stockfish is optional for position analysis.
+
+1. The first run fetches spkane31’s latest archives through the most recent
+   completed Daily game. Choose a format and game, or select a month and
+   press **Import**. Run `node tools/chess-studio.mjs latest` with the server
+   stopped to refresh the latest archives. The local cache lives in `.chess-reviews/`.
+2. Step through the game with the arrows or click a move. The desk saves each
+   opened game to `docs/_data/chess/<id>.yml` and updates it as you edit.
+   On first open it imports a draft from this browser if the file is missing.
+   **Previous game** and **Next game** follow the selected format. The desk
+   remembers the last game and each game's position in `.chess-reviews/progress.json`.
+3. To try an alternative, step back before the move you want to replace.
+   Click a piece and its destination, then keep playing to extend the line.
+   With Stockfish installed, opening a game automatically scores the starting
+   position and every played move at depth 14. The local cache and YAML export
+   include those scores. **Analyze position** scores the current board, including
+   alternative moves. Click
+   **Try** to play its suggestion. **Back to game** returns to the main line.
+4. Set the title and summary and choose **Open review here** on a main-line
+   position to set the reader's starting point. **Download YAML** saves a
+   separate copy. Run `node tools/chess-review.mjs check` before publishing.
+   Commit only the reviews you want to publish and push them to `gh-pages`.
+
+## Write a review from a PGN
 
 1. Export a PGN for one game and import it with Node.js 20 or newer. Use `w` or `b` for your side of the board.
 

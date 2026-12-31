@@ -64,6 +64,7 @@ function renderBoard() {
       const square = file + rank;
       const piece = game.get(square);
       const tile = element("div", `square ${(row + column) % 2 === 0 ? "light" : "dark"}`);
+      tile.dataset.square = square;
       if (position.move?.from === square) tile.classList.add("from");
       if (position.move?.to === square) tile.classList.add("to");
       if (column === 0) tile.append(element("span", "coordinate rank", rank));
@@ -110,7 +111,7 @@ function renderBoard() {
   renderPlayer(byId("bottom-player"), bottom, turn, over);
 }
 
-function renderEvaluation() {
+export function renderEvaluation() {
   const { label, description, whiteShare } = evaluationDisplay(position.evaluation);
   const depth = position.evaluation?.depth;
   const engine = review.record.engine;
@@ -212,6 +213,7 @@ function show(node, line = node.line ?? review.main, restoreFocus = false) {
   renderMoves(restoreFocus);
   renderVariations();
   renderNote();
+  grid.dispatchEvent(new CustomEvent("position-change", { detail: { position, review, activeLine } }));
 }
 
 function go(node, line = activeLine) {
@@ -233,8 +235,11 @@ backToGame.addEventListener("click", () => {
   while (fork.line && fork.line !== review.main) fork = fork.line.start;
   show(review.main.positions[fork.ply] ?? fork, review.main, true);
 });
-grid.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", (event) => {
+  if (grid.hidden || event.defaultPrevented || event.isComposing) return;
+  if (event.target.matches("input, textarea, select") || event.target.isContentEditable) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!grid.contains(event.target) && ["Home", "End"].includes(event.key)) return;
   const action = {
     ArrowLeft: "back", ArrowRight: "next", Home: "first", End: "last",
   }[event.key];
@@ -257,6 +262,23 @@ function renderArchive(records) {
     entry.append(link);
     byId("archive-list").append(entry);
   }
+}
+
+export function openReview(record, key, lineKey, resetOrientation = key === undefined) {
+  review = createReview(record);
+  byId("review-title").textContent = record.title;
+  byId("review-kind").textContent = record.example ? "Example game" : "";
+  byId("game-meta").textContent = [gameMeta(record), record.example ? null : record.result].filter(Boolean).join(" · ");
+  byId("game-summary").textContent = record.summary;
+  const source = byId("source-game");
+  source.hidden = !record.source;
+  if (record.source) source.href = originalGameUrl(record.source);
+  if (resetOrientation) flipped = record.perspective === "b";
+  byId("catalog-status").hidden = true;
+  grid.hidden = false;
+  const node = review.byKey.get(key) ?? review.focus;
+  show(node, review.byKey.get(lineKey)?.line ?? node.line ?? review.main);
+  return review;
 }
 
 async function openJournal() {
@@ -282,21 +304,7 @@ async function openJournal() {
       if (target) link.href = `?game=${encodeURIComponent(target.id)}#review`;
     }
     document.querySelector(".game-navigation").hidden = records.length < 2;
-    review = createReview(records[selected]);
-    const { record } = review;
-    byId("review-title").textContent = record.title;
-    byId("review-kind").textContent = record.example ? "Example game" : "";
-    byId("game-meta").textContent = [gameMeta(record), record.example ? null : record.result].filter(Boolean).join(" · ");
-    byId("game-summary").textContent = record.summary;
-    if (record.source) {
-      const source = byId("source-game");
-      source.href = originalGameUrl(record.source);
-      source.hidden = false;
-    }
-    flipped = record.perspective === "b";
-    status.hidden = true;
-    grid.hidden = false;
-    show(review.focus);
+    openReview(records[selected]);
   } catch (error) {
     console.error(error);
     grid.hidden = true;
@@ -305,4 +313,4 @@ async function openJournal() {
   }
 }
 
-openJournal();
+if (document.body.dataset.catalog) openJournal();

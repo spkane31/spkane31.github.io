@@ -1,4 +1,5 @@
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { once } from "node:events";
 import { readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
@@ -8,7 +9,12 @@ import { createReview, originalGameUrl } from "../docs/assets/chess/review-model
 
 const catalog = new URL("../docs/_data/chess/", import.meta.url);
 
-async function readReview(file) {
+export async function readReview(file) {
+  if (/\.ya?ml$/.test(String(file))) {
+    const json = execFileSync("ruby", ["-ryaml", "-rjson", "-e",
+      "puts JSON.generate(YAML.safe_load(STDIN.read))"], { input: await readFile(file), encoding: "utf8" });
+    return JSON.parse(json);
+  }
   return JSON.parse(await readFile(file, "utf8"));
 }
 
@@ -41,9 +47,8 @@ function serialize(record) {
   return JSON.stringify(record, null, 2) + "\n";
 }
 
-async function importPgn(pgnPath, outputFile, perspective) {
+export function parsePgn(pgn, id, perspective) {
   const chess = new Chess();
-  const pgn = await readFile(pgnPath, "utf8");
   if ((pgn.match(/^\s*\[Event\s+"/gm) ?? []).length > 1) {
     throw new Error("Export one game at a time.");
   }
@@ -54,7 +59,6 @@ async function importPgn(pgnPath, outputFile, perspective) {
   const source = originalGameUrl(header.Link) ?? originalGameUrl(header.Site) ?? undefined;
   const players = [header.White, header.Black].map((name, index) => !name || name === "?" ? ["White", "Black"][index] : name);
   const [white, black] = players;
-  const id = basename(outputFile, ".json");
   const record = {
     id,
     title: `${white} vs. ${black}`,
@@ -73,11 +77,16 @@ async function importPgn(pgnPath, outputFile, perspective) {
     moves: history.map((move) => pgnNotes(move, comments)),
   };
   createReview(record);
-  await writeFile(outputFile, serialize(record), { flag: "wx" });
-  console.log(`Imported ${history.length} half-moves into ${outputFile}`);
+  return record;
 }
 
-function stockfish(binary) {
+async function importPgn(pgnPath, outputFile, perspective) {
+  const record = parsePgn(await readFile(pgnPath, "utf8"), basename(outputFile, ".json"), perspective);
+  await writeFile(outputFile, serialize(record), { flag: "wx" });
+  console.log(`Imported ${record.moves.length} half-moves into ${outputFile}`);
+}
+
+export function stockfish(binary = process.env.STOCKFISH_BIN || "stockfish") {
   const child = spawn(binary, [], { stdio: ["pipe", "pipe", "inherit"] });
   const lines = createInterface({ input: child.stdout });
   let failure;
@@ -113,7 +122,7 @@ function stockfish(binary) {
   return { child, ask };
 }
 
-async function scorePosition(ask, chess, rootFen, key, depth) {
+export async function scorePosition(ask, chess, rootFen, key, depth) {
   if (chess.isCheckmate()) return { mate: 0, winner: chess.turn() === "w" ? "b" : "w" };
   if (chess.isDraw()) return { cp: 0 };
 
@@ -130,12 +139,10 @@ async function scorePosition(ask, chess, rootFen, key, depth) {
   return { ...score, bestMove };
 }
 
-async function evaluate(file, depth) {
-  const record = await readReview(file);
+export async function scoreReview(record, depth) {
   const { root } = createReview(record);
-  const { child, ask } = stockfish(process.env.STOCKFISH_BIN || "stockfish");
+  const { child, ask } = stockfish();
   const closed = once(child, "close").catch(() => {});
-  const temporary = `${file}.${process.pid}.tmp`;
 
   async function scoreTree(entries, start, prefix) {
     const board = new Chess(root.fen);
@@ -157,21 +164,33 @@ async function evaluate(file, depth) {
     record.evaluation = await scorePosition(ask, new Chess(root.fen), root.fen, "", depth);
     await scoreTree(record.moves, "", []);
     createReview(record);
+    return record;
+  } finally {
+    child.kill();
+    await closed;
+  }
+}
+
+async function evaluate(file, depth) {
+  const record = await scoreReview(await readReview(file), depth);
+  const temporary = `${file}.${process.pid}.tmp`;
+  try {
     await writeFile(temporary, serialize(record), { flag: "wx" });
     await rename(temporary, file);
     console.log(`Saved ${record.engine} evaluations to ${file}`);
   } finally {
-    child.kill();
-    await closed;
     await rm(temporary, { force: true });
   }
 }
 
 async function check() {
-  const files = (await readdir(catalog)).filter((name) => name.endsWith(".json"));
+  const files = (await readdir(catalog)).filter((name) => /\.(json|ya?ml)$/.test(name));
+  const ids = new Set();
   for (const file of files) {
     const record = await readReview(new URL(file, catalog));
-    if (record.id + ".json" !== file) throw new Error(`${file}: the filename must match the review ID.`);
+    if (record.id !== file.replace(/\.[^.]+$/, "")) throw new Error(`${file}: the filename must match the review ID.`);
+    if (ids.has(record.id)) throw new Error(`Duplicate review: ${record.id}`);
+    ids.add(record.id);
     createReview(record);
   }
   console.log(`Validated ${files.length} chess review${files.length === 1 ? "" : "s"}`);
@@ -197,7 +216,9 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error.message);
-  process.exitCode = 1;
-});
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}

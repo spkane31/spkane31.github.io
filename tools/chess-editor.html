@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review desk · Chess Journal</title>
+  <link rel="stylesheet" href="/assets/chess/journal.css">
+  <link rel="stylesheet" href="/editor.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1 class="wordmark"><span class="brand-icon"><img src="/assets/chess/pieces/wN.svg" alt=""></span>Review desk</h1>
+      <span id="status" role="status"></span>
+      <button id="download" disabled>Download YAML</button>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="toolbar">
+      <label>Format<select id="format"></select></label>
+      <label>Game<select id="games"></select></label>
+      <form id="import">
+        <label>Chess.com archive<input type="month" required id="month"></label>
+        <button>Import</button>
+      </form>
+    </div>
+    <!-- review -->
+    <template id="fields">
+      <label>Move note<textarea id="note" rows="3" placeholder="What did you see here?"></textarea></label>
+      <div class="actions">
+        <button id="focus">Open review here</button>
+        <button id="analyze">Analyze position</button>
+        <button id="suggestion" hidden></button>
+        <button id="remove-line" hidden>Remove variation</button>
+      </div>
+    </template>
+    <details id="metadata">
+      <summary>Review title and summary</summary>
+      <label>Title<input id="title"></label>
+      <label>Summary<textarea id="summary" rows="2"></textarea></label>
+    </details>
+  </main>
+  <script type="module" src="/editor.mjs"></script>
+</body>
+</html>
